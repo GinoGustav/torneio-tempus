@@ -28,7 +28,12 @@
     margin-bottom:   .5rem;
   }
 
-  .hero__mid { /* empty spacer row — pushes content to bottom */ }
+  .hero__mid {
+    display:         flex;
+    flex-direction:  column;
+    justify-content: flex-start;
+    padding-top:     1rem;
+  }
 
   .hero__foot {
     display:        flex;

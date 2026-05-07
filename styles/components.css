@@ -384,7 +384,7 @@
 
 
   .hero-title {
-    font-size:      clamp(5.5rem, 14vw, 15rem);
+    font-size:      clamp(4.95rem, 12.6vw, 13.5rem);
     font-weight:    900;
     line-height:    .86;
     text-transform: uppercase;
