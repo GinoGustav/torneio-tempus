@@ -13,10 +13,8 @@
 
   /* ── Counters ────────────────────────────────── */
   var COUNTERS = [
-    { id: 'stat-duplas',      target: 16  },
-    { id: 'stat-jogadores',   target: 32  },
-    { id: 'stat-convidados',  target: 300 },
-    { id: 'stat-dias',        target: 1   },
+    { id: 'stat-duplas',    target: 16 },
+    { id: 'stat-jogadores', target: 32 },
   ];
 
   /* ── Cycling words (adapted from animated-hero React component) ── */

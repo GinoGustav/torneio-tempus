@@ -481,7 +481,7 @@
   /* ── STATS BAR ───────────────────────────────────────── */
   .stats-bar {
     display:               grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(3, 1fr);
     border-bottom:         1px solid var(--border);
   }
 
@@ -1150,6 +1150,7 @@
   @media (width <= 860px) {
     .stats-bar { grid-template-columns: 1fr 1fr; }
     .stat-item:nth-child(2) { border-right: none; }
+    .stat-item:nth-child(3) { grid-column: 1 / -1; border-right: none; border-top: 1px solid var(--border); }
     .stat-item:nth-child(1),
     .stat-item:nth-child(2) { border-bottom: 1px solid var(--border); }
 
@@ -1167,14 +1168,10 @@
   }
 
   @media (width <= 480px) {
-    /* Stats: keep 2×2 grid on small mobile */
     .stats-bar { grid-template-columns: 1fr 1fr; }
     .stat-item:nth-child(1),
     .stat-item:nth-child(2) { border-bottom: 1px solid var(--border); }
-    .stat-item:nth-child(3),
-    .stat-item:nth-child(4) { border-bottom: none; }
-    .stat-item:nth-child(odd)  { border-right: 1px solid var(--border); }
-    .stat-item:nth-child(even) { border-right: none; }
+    .stat-item:nth-child(3) { grid-column: 1 / -1; border-right: none; border-top: none; border-bottom: none; }
 
     .activity-item { grid-template-columns: 2.5rem 1fr; }
     .activity-item__arrow { display: none; }
