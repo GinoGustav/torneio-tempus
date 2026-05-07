@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Torneio Tempus Open SP — Tênis, Pilates, Social e Lifestyle. Jardim Guedala, Morumbi · São Paulo." />
+  <title>Torneio Tempus · Open SP</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@300;400;600;700;900&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles/tokens.css" />
+  <link rel="stylesheet" href="styles/reset.css" />
+  <link rel="stylesheet" href="styles/layout.css" />
+  <link rel="stylesheet" href="styles/components.css" />
+  <link rel="stylesheet" href="styles/animations.css" />
+</head>
+<body>
+
+  <!-- Intro loader — Símbolo Tempus -->
+  <div id="loader" class="loader" aria-hidden="true" role="presentation">
+    <img src="images/Simbolo.png" alt="" class="loader__symbol" />
+  </div>
+
+  <!-- ══════════════════════════════════════════
+       NAV
+       ══════════════════════════════════════════ -->
+  <nav class="nav" id="nav" aria-label="Navegação principal">
+    <div class="nav__logo">
+      <img
+        src="images/LogoSVG.svg"
+        alt="Tempus"
+        class="nav__logo-img"
+        onerror="this.style.display='none';this.nextElementSibling.style.display='inline'"
+      />
+      <span class="nav__logo-text">Torneio Tempus</span>
+      <span class="nav__logo-badge">Open</span>
+    </div>
+
+    <ul class="nav__links" id="nav-links">
+      <li><a href="#sobre">Torneio</a></li>
+      <li><a href="#atividades">Atividades</a></li>
+      <li><a href="#tempus">A Tempus</a></li>
+      <li><a href="#galeria">Espaço</a></li>
+      <li>
+        <a
+          href="https://wa.me/5573991960200?text=Quero%20me%20inscrever%20no%20Torneio%20Tempus!"
+          class="nav__cta"
+          target="_blank" rel="noopener noreferrer"
+        >Inscrever-se</a>
+      </li>
+    </ul>
+
+    <button class="nav__burger" id="nav-burger" aria-label="Abrir menu" aria-expanded="false">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </nav>
+
+  <!-- ══════════════════════════════════════════
+       HERO
+       ══════════════════════════════════════════ -->
+  <section id="hero" aria-label="Apresentação">
+
+    <!-- Foto de fundo: salve a imagem de bolas de tênis como images/hero-bg.jpg -->
+    <div class="hero__photo-bg" aria-hidden="true"></div>
+
+    <!-- WebGL shader overlay -->
+    <div id="shader-hero" aria-hidden="true"></div>
+
+    <!-- Court line overlay -->
+    <svg class="court-lines" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <line x1="0"    y1="140" x2="1200" y2="140" />
+      <line x1="0"    y1="660" x2="1200" y2="660" />
+      <line x1="92"   y1="280" x2="1108" y2="280" />
+      <line x1="92"   y1="520" x2="1108" y2="520" />
+      <line x1="92"   y1="140" x2="92"   y2="660" />
+      <line x1="1108" y1="140" x2="1108" y2="660" />
+      <line x1="178"  y1="140" x2="178"  y2="660" />
+      <line x1="1022" y1="140" x2="1022" y2="660" />
+      <line x1="600"  y1="280" x2="600"  y2="520" />
+      <line x1="92"   y1="400" x2="1108" y2="400" stroke-dasharray="6 5" stroke-opacity=".7" />
+      <line x1="592"  y1="140" x2="608"  y2="140" stroke-width="2" />
+      <line x1="592"  y1="660" x2="608"  y2="660" stroke-width="2" />
+    </svg>
+
+    <!-- Editorial layout: top / mid / foot -->
+    <div class="hero__content">
+
+      <div class="hero__top">
+        <span class="hero__eyebrow">Open SP · 1ª Edição</span>
+        <span class="hero__eyebrow hero__eyebrow--r">São Paulo · Morumbi · 2026</span>
+      </div>
+
+      <div class="hero__mid"></div>
+
+      <div class="hero__foot">
+        <h1 class="hero-title" aria-label="Torneio Tempus">
+          <span class="line-wrap"><span class="line-inner">Torneio</span></span>
+          <span class="line-wrap"><span class="line-inner" style="color:var(--accent)">Tempus</span></span>
+        </h1>
+        <div class="hero__foot-bar">
+          <div class="hero__actions">
+            <a
+              href="https://wa.me/5573991960200?text=Quero%20me%20inscrever%20no%20Torneio%20Tempus!"
+              class="btn btn--primary"
+              target="_blank" rel="noopener noreferrer"
+            >
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+              </svg>
+              Quero me inscrever
+            </a>
+            <a href="#sobre" class="btn btn--ghost">Ver detalhes</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════
+       STATS BAR
+       ══════════════════════════════════════════ -->
+  <div class="stats-bar" aria-label="Números do evento">
+    <div class="stat-item reveal">
+      <span class="stat-item__num" id="stat-duplas">16</span>
+      <span class="stat-item__lbl">Duplas em disputa</span>
+    </div>
+    <div class="stat-item reveal" data-delay="1">
+      <span class="stat-item__num" id="stat-jogadores">32</span>
+      <span class="stat-item__lbl">Jogadores</span>
+    </div>
+    <div class="stat-item reveal" data-delay="2">
+      <span class="stat-item__num">+<span id="stat-convidados">300</span></span>
+      <span class="stat-item__lbl">Convidados no dia</span>
+    </div>
+    <div class="stat-item reveal" data-delay="3">
+      <span class="stat-item__num" id="stat-dias">1</span>
+      <span class="stat-item__lbl">Dia · Sábado</span>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════
+       GIF BREAK — videosite.gif
+       ══════════════════════════════════════════ -->
+  <div class="gif-break" aria-hidden="true">
+    <img src="images/videosite.gif" alt="" class="gif-break__img" />
+  </div>
+
+  <!-- ══════════════════════════════════════════
+       SOBRE O TORNEIO
+       ══════════════════════════════════════════ -->
+  <section id="sobre" class="section sobre-section" aria-label="Sobre o torneio">
+
+    <!-- Clay court photo background — salve a imagem em images/court-bg.jpg -->
+    <div class="sobre-photo-bg" aria-hidden="true"></div>
+
+    <!-- Symbol ghost decoration -->
+    <img src="images/Simbolo.png" alt="" class="sobre-symbol" aria-hidden="true" />
+
+    <div class="section__inner">
+      <p class="section__label reveal">Sobre o Evento</p>
+
+      <div class="sobre-grid">
+        <div class="sobre-text">
+          <h2 class="section__title reveal">
+            Feito para quem<br>vive o jogo
+          </h2>
+
+          <div style="margin-top:2rem">
+            <p class="reveal" data-delay="1">
+              O <strong style="color:#fff">Tempus Open SP</strong> — 1ª Edição — será realizado no
+              bairro Morumbi, no <strong style="color:#fff">Jardim Guedala</strong>.
+              Um espaço escolhido a dedo: discreto, arborizado e tranquilo para
+              ambientar nossos convidados e proporcionar interação genuína.
+            </p>
+            <p class="reveal" data-delay="2">
+              O evento ocorrerá em um único dia, <strong style="color:#fff">Sábado, das 08h às 18h</strong>,
+              com formato exclusivo de convite pessoal.
+            </p>
+          </div>
+
+          <ul class="sobre-features" aria-label="Destaques do evento">
+            <li class="sobre-feature reveal">
+              <span class="sobre-feature__dot" aria-hidden="true"></span>
+              16 duplas (32 jogadores) em disputa no saibro
+            </li>
+            <li class="sobre-feature reveal" data-delay="1">
+              <span class="sobre-feature__dot" aria-hidden="true"></span>
+              +300 convidados Tempus ao longo do dia
+            </li>
+            <li class="sobre-feature reveal" data-delay="2">
+              <span class="sobre-feature__dot" aria-hidden="true"></span>
+              Aula de Pilates para o público feminino
+            </li>
+            <li class="sobre-feature reveal" data-delay="3">
+              <span class="sobre-feature__dot" aria-hidden="true"></span>
+              Bar de drinks, soft drinks e food no local
+            </li>
+            <li class="sobre-feature reveal" data-delay="4">
+              <span class="sobre-feature__dot" aria-hidden="true"></span>
+              Mesa de frutas para os jogadores e 4 ambientes de convivência
+            </li>
+          </ul>
+        </div>
+
+        <div style="display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-end">
+          <div class="sobre-num-wrap reveal">
+            <img src="images/Simbolo.png" alt="" class="sobre-num__simbolo" aria-hidden="true" />
+            <div class="sobre-num">16</div>
+          </div>
+          <span class="sobre-num__lbl reveal" data-delay="1">Duplas em<br>competição</span>
+        </div>
+      </div>
+    </div>
+
+  <!-- Slider de mídia — adicione gif/vídeo em cada card -->
+  </section>
+
+  <!-- ══════════════════════════════════════════
+       ATIVIDADES
+       ══════════════════════════════════════════ -->
+  <section id="atividades" class="section section--alt" aria-label="Programação">
+    <img src="images/Simbolo.png" alt="" class="simbolo-deco simbolo-deco--mid" aria-hidden="true" />
+    <div class="section__inner">
+      <p class="section__label reveal">Programação do Dia</p>
+      <h2 class="section__title reveal">
+        O que acontece<br>no Torneio
+      </h2>
+
+      <nav class="activity-list" aria-label="Lista de atividades">
+        <div class="activity-item reveal">
+          <span class="activity-item__num">01</span>
+          <div>
+            <div class="activity-item__name">Torneio de Duplas</div>
+            <div class="activity-item__desc">16 duplas disputando no saibro, das 08h às 18h, com atmosfera competitiva e descontraída.</div>
+          </div>
+          <span class="activity-item__arrow" aria-hidden="true">→</span>
+        </div>
+
+        <div class="activity-item reveal" data-delay="1">
+          <span class="activity-item__num">02</span>
+          <div>
+            <div class="activity-item__name">Pilates & Wellness</div>
+            <div class="activity-item__desc">Aula de Pilates conduzida por profissionais — atividade especial para o público feminino.</div>
+          </div>
+          <span class="activity-item__arrow" aria-hidden="true">→</span>
+        </div>
+
+        <div class="activity-item reveal" data-delay="2">
+          <span class="activity-item__num">03</span>
+          <div>
+            <div class="activity-item__name">Bar & Gastronomia</div>
+            <div class="activity-item__desc">Drinks exclusivos, soft drinks, food e mesa de frutas para os jogadores durante todo o evento.</div>
+          </div>
+          <span class="activity-item__arrow" aria-hidden="true">→</span>
+        </div>
+
+        <div class="activity-item reveal" data-delay="3">
+          <span class="activity-item__num">04</span>
+          <div>
+            <div class="activity-item__name">Ativações de Marcas</div>
+            <div class="activity-item__desc">Experiências com marcas premium integradas à programação para criar momentos genuínos.</div>
+          </div>
+          <span class="activity-item__arrow" aria-hidden="true">→</span>
+        </div>
+
+        <div class="activity-item reveal" data-delay="4">
+          <span class="activity-item__num">05</span>
+          <div>
+            <div class="activity-item__name">4 Ambientes de Convivência</div>
+            <div class="activity-item__desc">Espaços curados para conexão genuína entre jogadores, convidados e o círculo Tempus.</div>
+          </div>
+          <span class="activity-item__arrow" aria-hidden="true">→</span>
+        </div>
+      </nav>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════
+       SOBRE A TEMPUS
+       ══════════════════════════════════════════ -->
+  <section id="tempus" class="section section--lime" aria-label="Sobre a Tempus">
+    <!-- Tennis ball orb decoration (ref: image 3) -->
+    <svg class="tennis-deco" viewBox="0 0 200 200" fill="none" aria-hidden="true">
+      <circle cx="100" cy="100" r="91" stroke="currentColor" stroke-width="1.4"/>
+      <path d="M12,72 C22,38 68,8 100,8 C132,8 178,38 188,72" stroke="currentColor" stroke-width="1.4"/>
+      <path d="M12,128 C22,162 68,192 100,192 C132,192 178,162 188,128" stroke="currentColor" stroke-width="1.4"/>
+    </svg>
+    <svg class="tennis-deco" style="right:auto;left:-12%;opacity:.6" viewBox="0 0 200 200" fill="none" aria-hidden="true">
+      <circle cx="100" cy="100" r="91" stroke="currentColor" stroke-width="1.4"/>
+      <path d="M12,72 C22,38 68,8 100,8 C132,8 178,38 188,72" stroke="currentColor" stroke-width="1.4"/>
+      <path d="M12,128 C22,162 68,192 100,192 C132,192 178,162 188,128" stroke="currentColor" stroke-width="1.4"/>
+    </svg>
+
+    <div class="section__inner">
+      <p class="section__label reveal">A Comunidade</p>
+
+      <p class="tempus-quote reveal">
+        Somos uma comunidade feita de <em>amigos</em>,<br>para amigos.
+      </p>
+
+      <div class="tempus-body">
+        <div>
+          <p class="reveal">
+            Nosso intuito é proporcionar momentos especiais para a nossa comunidade.
+            Nascemos da vontade de realizar experiências exclusivas ao redor do mundo,
+            com curadoria, muita pesquisa e, o mais importante, a seleção das
+            <strong style="color:#fff">pessoas certas</strong> para cada edição que fazemos.
+          </p>
+          <p class="reveal" data-delay="1">
+            Somos focados em viagens internacionais, eventos e encontros exclusivos.
+            As pessoas confiam no que trazemos — e nada mais justo do que convidar
+            você para fazer parte deste evento com a Tempus.
+          </p>
+        </div>
+        <div>
+          <p class="reveal" data-delay="2">
+            Nosso público jovem (19–27 anos) é recorrente, bem selecionado, com forte
+            engajamento e alto poder aquisitivo. Perfil sofisticado, conectado,
+            formador de opinião, com alta educação e alto potencial de consumo.
+          </p>
+          <p class="reveal" data-delay="3">
+            O diferencial que buscam é o senso de pertencimento — a preferência
+            por qualidade e experiência acima de tudo.
+          </p>
+          <div class="tempus-tags reveal" data-delay="4">
+            <span class="tempus-tag">Curadoria</span>
+            <span class="tempus-tag">Exclusividade</span>
+            <span class="tempus-tag">Lifestyle</span>
+            <span class="tempus-tag">Comunidade</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════
+       GALERIA — Local do Evento
+       ══════════════════════════════════════════ -->
+  <section id="galeria" class="section" aria-label="Local do evento">
+    <img src="images/Simbolo.png" alt="" class="simbolo-deco simbolo-deco--tr" aria-hidden="true" />
+    <div class="section__inner" style="padding-bottom:2rem">
+      <p class="section__label reveal">Local do Evento</p>
+      <h2 class="section__title reveal">
+        Jardim Guedala<br>Morumbi · SP
+      </h2>
+      <p class="reveal" style="margin-top:1rem;font-size:.85rem;color:var(--text);max-width:480px" data-delay="1">
+        Espaço discreto, arborizado e tranquilo — escolhido a dedo para proporcionar
+        uma experiência única de interação.
+      </p>
+    </div>
+
+    <div class="gallery-track-wrap">
+      <div class="gallery-track">
+        <div class="gallery-slide">
+          <img src="images/LocalDoEvento/WhatsApp%20Image%202026-05-06%20at%2009.32.39.jpeg" alt="Local do evento" class="gallery-slide__img" />
+        </div>
+        <div class="gallery-slide">
+          <img src="images/LocalDoEvento/WhatsApp%20Image%202026-05-06%20at%2009.32.40.jpeg" alt="Local do evento" class="gallery-slide__img" />
+        </div>
+        <div class="gallery-slide">
+          <img src="images/LocalDoEvento/WhatsApp%20Image%202026-05-06%20at%2009.32.40%20%281%29.jpeg" alt="Local do evento" class="gallery-slide__img" />
+        </div>
+        <div class="gallery-slide">
+          <img src="images/LocalDoEvento/WhatsApp%20Image%202026-05-06%20at%2009.32.40%20%282%29.jpeg" alt="Local do evento" class="gallery-slide__img" />
+        </div>
+        <div class="gallery-slide">
+          <img src="images/LocalDoEvento/WhatsApp%20Image%202026-05-06%20at%2009.32.40%20%283%29.jpeg" alt="Local do evento" class="gallery-slide__img" />
+        </div>
+        <div class="gallery-slide">
+          <img src="images/LocalDoEvento/WhatsApp%20Image%202026-05-06%20at%2009.32.41.jpeg" alt="Local do evento" class="gallery-slide__img" />
+        </div>
+      </div>
+
+      <div class="gallery-dots" aria-hidden="true">
+        <span class="gallery-dot is-active"></span>
+        <span class="gallery-dot"></span>
+        <span class="gallery-dot"></span>
+        <span class="gallery-dot"></span>
+        <span class="gallery-dot"></span>
+        <span class="gallery-dot"></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════
+       PARA QUEM É
+       ══════════════════════════════════════════ -->
+  <section id="publico" class="section" aria-label="Público-alvo">
+    <img src="images/Simbolo.png" alt="" class="simbolo-deco simbolo-deco--bl" aria-hidden="true" />
+    <div class="section__inner" style="padding-bottom:0">
+      <p class="section__label reveal">Para quem é</p>
+    </div>
+
+    <div class="pub-grid">
+      <div class="pub-item reveal">
+        <div class="pub-item__num">01</div>
+        <h3 class="pub-item__title">Jogadores<br>de Tênis</h3>
+        <p class="pub-item__desc">Jovens 19–27 anos, público recorrente, forte engajamento e alto poder aquisitivo. Buscam competição de qualidade em ambiente premium.</p>
+      </div>
+      <div class="pub-item reveal" data-delay="1">
+        <div class="pub-item__num">02</div>
+        <h3 class="pub-item__title">Wellness<br>& Lifestyle</h3>
+        <p class="pub-item__desc">Pessoas que buscam equilíbrio entre performance e bem-estar. Pilates, gastronomia e experiências premium fazem parte da sua rotina.</p>
+      </div>
+      <div class="pub-item reveal" data-delay="2">
+        <div class="pub-item__num">03</div>
+        <h3 class="pub-item__title">Comunidade<br>Tempus</h3>
+        <p class="pub-item__desc">O círculo de convidados que confia na curadoria Tempus. Valorizam pertencimento, experiências únicas e conexões genuínas.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════
+       CTA FINAL — "ENTRE NO CÍRCULO"
+       Animated-hero React component adapted to vanilla JS:
+       static headline + cycling word (framer-motion → CSS keyframes + setInterval)
+       ══════════════════════════════════════════ -->
+  <section id="cta" class="section" aria-label="Inscrição">
+    <!-- Bolas de tênis — salve como images/cc5fcc72dadcffb8eed883fd96a446eb.jpg -->
+    <div class="cta-photo-bg" aria-hidden="true">
+      <img src="images/cc5fcc72dadcffb8eed883fd96a446eb.jpg" alt="" class="cta-photo-bg__img" />
+    </div>
+
+    <div class="cta-wrap">
+      <div class="cta-wrap__ghost" aria-hidden="true">TEMPUS</div>
+
+      <!-- Eyebrow — like the secondary Button in the React component -->
+      <p class="cta-wrap__eyebrow reveal">Vagas limitadas · Convite pessoal</p>
+
+      <!-- Static headline — like "This is something" in animated-hero -->
+      <h2 class="cta-wrap__title reveal" data-delay="1">
+        Entre na<br>Quadra<span style="color:var(--accent)">.</span>
+      </h2>
+
+      <!-- Cycling word row — the animated span cycling through titles -->
+      <div class="cta-cycling" aria-live="polite" aria-label="Esporte, Social, Lifestyle, Comunidade">
+        <span class="cta-cycling-word"></span>
+      </div>
+
+      <!-- CTA buttons — like "Jump on a call" + "Sign up here" in the React component -->
+      <a
+        href="https://wa.me/5573991960200?text=Quero%20me%20inscrever%20no%20Torneio%20Tempus!"
+        class="btn btn--wa reveal"
+        target="_blank" rel="noopener noreferrer"
+        data-delay="2"
+      >
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+        </svg>
+        QUERO ME INSCREVER
+      </a>
+
+      <p class="cta-wrap__fine reveal" data-delay="3">
+        WhatsApp direto com a organização · +55 73 9919-6200
+      </p>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════
+       FOOTER
+       ══════════════════════════════════════════ -->
+  <footer class="footer">
+    <div class="footer__brand">
+      <img
+        src="images/LogoSVG.svg"
+        alt="Tempus"
+        class="footer__logo"
+        onerror="this.style.display='none';this.nextElementSibling.style.display='block'"
+      />
+      <strong class="footer__logo-fallback">Torneio Tempus</strong>
+      <span>· Open SP · 1ª Edição</span>
+    </div>
+    <div>Jardim Guedala, Morumbi · São Paulo</div>
+    <div>
+      <a href="https://wa.me/5573991960200" target="_blank" rel="noopener noreferrer">+55 73 9919-6200</a>
+    </div>
+  </footer>
+
+  <!-- Módulos JS -->
+  <script src="scripts/shader.js"></script>
+  <script src="scripts/animations.js"></script>
+  <script src="scripts/gallery.js"></script>
+  <script src="scripts/main.js"></script>
+</body>
+</html>
