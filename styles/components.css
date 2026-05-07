@@ -43,7 +43,7 @@
   .hero__photo-bg {
     position:            absolute;
     inset:               0;
-    background-image:    url('../images/sitelinkingressos.png');
+    background-image:    url('../images/SiteLinkIngressos.png');
     background-size:     cover;
     background-position: center;
     z-index:             0;
