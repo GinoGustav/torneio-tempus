@@ -477,6 +477,54 @@
 
   .btn--wa:hover { opacity: .9; scale: 1.03; animation: none; box-shadow: 0 14px 44px rgba(37,211,102,.42); }
 
+  /* Botão convidados — Luma */
+  .btn--luma {
+    display:         inline-flex;
+    align-items:     center;
+    gap:             .55rem;
+    background:      transparent;
+    color:           #fff;
+    border:          2px solid rgba(255,255,255,.55);
+    font-size:       .92rem;
+    font-weight:     800;
+    letter-spacing:  .08em;
+    text-transform:  uppercase;
+    padding:         1.05rem 2.6rem;
+    border-radius:   50px;
+    transition:      background .25s, border-color .25s, color .25s;
+    white-space:     nowrap;
+  }
+
+  .btn--luma:hover { background: #fff; color: #000; border-color: #fff; }
+
+  /* Grupos lado a lado */
+  .cta-btns {
+    display:     flex;
+    gap:         2rem;
+    flex-wrap:   wrap;
+    align-items: flex-end;
+    margin-top:  .5rem;
+  }
+
+  .cta-btn-group {
+    display:        flex;
+    flex-direction: column;
+    gap:            .55rem;
+  }
+
+  .cta-btn-label {
+    font-size:      .58rem;
+    font-weight:    700;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    color:          rgba(255,255,255,.42);
+  }
+
+  @media (width <= 600px) {
+    .cta-btns { flex-direction: column; align-items: stretch; gap: 1.2rem; }
+    .btn--luma { justify-content: center; }
+  }
+
 
   /* ── STATS BAR ───────────────────────────────────────── */
   .stats-bar {
